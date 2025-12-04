@@ -10,9 +10,9 @@ class Animals extends StatefulWidget {
 class _AnimalsState extends State<Animals> {
   final List<Map<String, String>> animals = [
     {
-      "english" : "Dog",
-      "arabic" : "كلب",
-      "image" : "assets/images/dog.png"
+      "english" : "Lion",
+      "arabic" : "أسد",
+      "image" : "assets/images/lion.png"
     }
   ];
 
