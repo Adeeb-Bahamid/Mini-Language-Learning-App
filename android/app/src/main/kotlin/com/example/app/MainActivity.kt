@@ -1,4 +1,4 @@
-package com.example.mini_language_learning
+package com.example.app
 
 import io.flutter.embedding.android.FlutterActivity
 

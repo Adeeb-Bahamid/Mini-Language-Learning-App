@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:mini_language_learning/Home/animals.dart';
+import 'package:mini_language_learning/Home/colors.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -8,7 +9,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Learn English Basics', style: TextStyle(color: Colors.white, fontSize: 18),),
+        title: const Text('Learn English Basics', style: TextStyle(color: Colors.white, fontSize: 20),),
         backgroundColor: Colors.blue,
       ),
       body: Center(
@@ -16,7 +17,8 @@ class HomePage extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              _navigation(context, 'Animals', Animals(), Colors.green, Icons.pets)
+              _navigation(context, 'Animals', Animals(), Colors.green, Icons.pets),
+              _navigation(context, 'Colors', ColorsPage(), Colors.blue, Icons.color_lens)
             ],
           ),
         )
@@ -29,7 +31,7 @@ class HomePage extends StatelessWidget {
 Widget _navigation(BuildContext context, String title, Widget page, Color color, IconData icon){
   return Card(
     margin: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-    elevation: 5,
+    elevation: 10,
     child: InkWell(
       onTap: () {
         Navigator.push(
@@ -38,7 +40,7 @@ Widget _navigation(BuildContext context, String title, Widget page, Color color,
         );
       },
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 10),
+        padding: EdgeInsets.symmetric(vertical: 20),
         decoration: BoxDecoration(
           color: color,
           borderRadius: BorderRadius.circular(10)
@@ -49,7 +51,7 @@ Widget _navigation(BuildContext context, String title, Widget page, Color color,
             Icon(icon, color: Colors.white, size: 30,),
             Text(
               title,
-              style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.bold),
+              style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
             )
           ],
         ),
