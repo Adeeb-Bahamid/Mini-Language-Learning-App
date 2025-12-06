@@ -15,58 +15,68 @@ class _ColorsState extends State<ColorsPage> {
     {
       "english" : "Red",
       "arabic" : "أحمر",
-      "color" : Colors.red
+      "color" : Colors.red,
+      "audio" : "assets/audio/colors/Red.mp3"
     },
     {
       "english" : "Blue",
       "arabic" : "أزرق",
-      "color" : Colors.blue
+      "color" : Colors.blue,
+      "audio" : "assets/audio/colors/Blue.mp3"
     },
     {
       "english" : "Yellow",
       "arabic" : "أصفر",
-      "color" : Colors.yellow
+      "color" : Colors.yellow,
+      "audio" : "assets/audio/colors/Yellow.mp3"
     },
     {
       "english" : "Green",
       "arabic" : "أخضر",
-      "color" : Colors.green
+      "color" : Colors.green,
+      "audio" : "assets/audio/colors/Green.mp3"
     },
     {
       "english" : "Black",
       "arabic" : "أسود",
-      "color" : Colors.black
+      "color" : Colors.black,
+      "audio" : "assets/audio/colors/Black.mp3"
     },
     {
       "english" : "White",
       "arabic" : "أبيض",
-      "color" : Colors.white
+      "color" : Colors.white,
+      "audio" : "assets/audio/colors/White.mp3"
     },
     {
       "english" : "Brown",
       "arabic" : "بني",
-      "color" : Colors.brown
+      "color" : Colors.brown,
+      "audio" : "assets/audio/colors/Brown.mp3"
     },
     {
       "english" : "Orange",
       "arabic" : "برتقالي",
-      "color" : Colors.orange
+      "color" : Colors.orange,
+      "audio" : "assets/audio/colors/Orange.mp3"
     },
     {
       "english" : "Pink",
       "arabic" : "وردي",
-      "color" : Colors.pink
+      "color" : Colors.pink,
+      "audio" : "assets/audio/colors/Pink.mp3"
     },
     {
       "english" : "Purple",
       "arabic" : "بنفسجي",
-      "color" : Colors.purple
+      "color" : Colors.purple,
+      "audio" : "assets/audio/colors/Purple.mp3"
       
     },
   ];
 
   List<String> favorites = [];
-//   AudioPlayer player = AudioPlayer();
+  AudioPlayer player = AudioPlayer();
   @override
   void initState() {
     super.initState();
@@ -95,10 +105,10 @@ class _ColorsState extends State<ColorsPage> {
     setState(() {});
   }
 
-  //   // تشغيل الصوت
-//   void playSound(String path) {
-//     player.play(AssetSource(path.replaceAll("assets/", "")));
-//   }
+    // تشغيل الصوت
+  void playSound(String path) {
+    player.play(AssetSource(path.replaceAll("assets/", "")));
+  }
   
 
   @override
@@ -136,13 +146,13 @@ class _ColorsState extends State<ColorsPage> {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
- //                   // زر الصوت 🔊
-                      // IconButton(
-                      //   icon: Icon(Icons.volume_up),
-                      //   onPressed: () {
-                      //     playSound(item["sound"]!);
-                      //   },
-                      // ),
+                   // زر الصوت 🔊
+                      IconButton(
+                        icon: Icon(Icons.volume_up),
+                        onPressed: () {
+                          playSound(item["audio"]!);
+                        },
+                      ),
                       IconButton(
                         icon: Icon(
                           isFavorite ? Icons.star : Icons.star_border,

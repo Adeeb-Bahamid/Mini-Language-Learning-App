@@ -15,57 +15,67 @@ class _AnimalsState extends State<Animals> {
     {
       "english" : "Lion",
       "arabic" : "أسد",
-      "image" : "assets/images/animals/Lion.png"
+      "image" : "assets/images/animals/Lion.png",
+      "audio" : "assets/audio/animals/Lion.mp3"
     },
     {
       "english" : "Cat",
       "arabic" : "قطة",
-      "image" : "assets/images/animals/Cat.jpeg"
+      "image" : "assets/images/animals/Cat.jpeg",
+      "audio" : "assets/audio/animals/Cat.mp3"
     },
     {
       "english" : "Dog",
       "arabic" : "كلب",
-      "image" : "assets/images/animals/Dog.jpeg"
+      "image" : "assets/images/animals/Dog.jpeg",
+      "audio" : "assets/audio/animals/Dog.mp3"
     },
     {
       "english" : "Tiger",
       "arabic" : "نمر",
-      "image" : "assets/images/animals/Tiger.jpeg"
+      "image" : "assets/images/animals/Tiger.jpeg",
+      "audio" : "assets/audio/animals/Tiger.mp3"
     },
     {
       "english" : "Cow",
       "arabic" : "بقرة",
-      "image" : "assets/images/animals/Cow.jpeg"
+      "image" : "assets/images/animals/Cow.jpeg",
+      "audio" : "assets/audio/animals/Cow.mp3"
     },
     {
       "english" : "Camel",
       "arabic" : "جمل",
-      "image" : "assets/images/animals/Camel.jpeg"
+      "image" : "assets/images/animals/Camel.jpeg",
+      "audio" : "assets/audio/animals/Camel.mp3"
     },
     {
       "english" : "Horse",
       "arabic" : "حصان",
-      "image" : "assets/images/animals/Horse.jpeg"
+      "image" : "assets/images/animals/Horse.jpeg",
+      "audio" : "assets/audio/animals/Horse.mp3"
     },
     {
       "english" : "Monkey",
       "arabic" : "قرد",
-      "image" : "assets/images/animals/Monkey.jpeg"
+      "image" : "assets/images/animals/Monkey.jpeg",
+      "audio" : "assets/audio/animals/Monkey.mp3"
     },
     {
       "english" : "Giraffe",
       "arabic" : "زرافة",
-      "image" : "assets/images/animals/Giraffe.jpeg"
+      "image" : "assets/images/animals/Giraffe.jpeg",
+      "audio" : "assets/audio/animals/Giraffe.mp3"
     },
     {
       "english" : "Elephant",
       "arabic" : "فيل",
-      "image" : "assets/images/animals/Elephant.jpeg"
+      "image" : "assets/images/animals/Elephant.jpeg",
+      "audio" : "assets/audio/animals/Elephant.mp3"
     },
   ];
 
   List<String> favorites = [];
-//   AudioPlayer player = AudioPlayer();
+  AudioPlayer player = AudioPlayer();
   @override
   void initState() {
     super.initState();
@@ -94,10 +104,10 @@ class _AnimalsState extends State<Animals> {
     setState(() {});
   }
 
-  //   // تشغيل الصوت
-//   void playSound(String path) {
-//     player.play(AssetSource(path.replaceAll("assets/", "")));
-//   }
+    // تشغيل الصوت
+  void playSound(String path) {
+    player.play(AssetSource(path.replaceAll("assets/", "")));
+  }
   
 
   @override
@@ -136,13 +146,13 @@ class _AnimalsState extends State<Animals> {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
- //                   // زر الصوت 🔊
-                      // IconButton(
-                      //   icon: Icon(Icons.volume_up),
-                      //   onPressed: () {
-                      //     playSound(item["sound"]!);
-                      //   },
-                      // ),
+                   // زر الصوت 🔊
+                      IconButton(
+                        icon: Icon(Icons.volume_up),
+                        onPressed: () {
+                          playSound(item["audio"]!);
+                        },
+                      ),
                       IconButton(
                         icon: Icon(
                           isFavorite ? Icons.star : Icons.star_border,
