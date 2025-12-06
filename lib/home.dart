@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:mini_language_learning/Home/animals.dart';
 import 'package:mini_language_learning/Home/colors.dart';
+import 'package:mini_language_learning/Home/fruits.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -18,7 +19,8 @@ class HomePage extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               _navigation(context, 'Animals', Animals(), Colors.green, Icons.pets),
-              _navigation(context, 'Colors', ColorsPage(), Colors.blue, Icons.color_lens)
+              _navigation(context, 'Colors', ColorsPage(), Colors.blue, Icons.color_lens),
+              _navigation(context, 'Fruits', Fruits(), Colors.deepOrange, Icons.apple)
             ],
           ),
         )

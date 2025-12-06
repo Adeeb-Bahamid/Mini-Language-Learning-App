@@ -69,8 +69,10 @@ flutter:
     - assets/images/
     - assets/audio/
     - assets/images/animals/
+    - assets/images/fruits/
     - assets/audio/animals/
     - assets/audio/colors/
+    - assets/audio/fruits/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see
