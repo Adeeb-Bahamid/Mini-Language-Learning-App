@@ -11,65 +11,65 @@ class ColorsPage extends StatefulWidget {
 
 class _ColorsState extends State<ColorsPage> {
   
-  final List<Map> colors = [
+  final List<Map<String, String>> colors = [
     {
       "english" : "Red",
       "arabic" : "أحمر",
-      "color" : Colors.red,
+      "color" : "0xFFF44336",
       "audio" : "assets/audio/colors/Red.mp3"
     },
     {
       "english" : "Blue",
       "arabic" : "أزرق",
-      "color" : Colors.blue,
+      "color" : "0xFF2196F3",
       "audio" : "assets/audio/colors/Blue.mp3"
     },
     {
       "english" : "Yellow",
       "arabic" : "أصفر",
-      "color" : Colors.yellow,
+      "color" : "0xFFFFEB3B",
       "audio" : "assets/audio/colors/Yellow.mp3"
     },
     {
       "english" : "Green",
       "arabic" : "أخضر",
-      "color" : Colors.green,
+      "color" : "0xFF4CAF50",
       "audio" : "assets/audio/colors/Green.mp3"
     },
     {
       "english" : "Black",
       "arabic" : "أسود",
-      "color" : Colors.black,
+      "color" : "0xFF000000",
       "audio" : "assets/audio/colors/Black.mp3"
     },
     {
       "english" : "White",
       "arabic" : "أبيض",
-      "color" : Colors.white,
+      "color" : "0xFFFFFFFF",
       "audio" : "assets/audio/colors/White.mp3"
     },
     {
       "english" : "Brown",
       "arabic" : "بني",
-      "color" : Colors.brown,
+      "color" : "0xFF795548",
       "audio" : "assets/audio/colors/Brown.mp3"
     },
     {
       "english" : "Orange",
       "arabic" : "برتقالي",
-      "color" : Colors.orange,
+      "color" : "0xFFFF9800",
       "audio" : "assets/audio/colors/Orange.mp3"
     },
     {
       "english" : "Pink",
       "arabic" : "وردي",
-      "color" : Colors.pink,
+      "color" : "0xFFE91E63",
       "audio" : "assets/audio/colors/Pink.mp3"
     },
     {
       "english" : "Purple",
       "arabic" : "بنفسجي",
-      "color" : Colors.purple,
+      "color" : "0xFF9C27B0",
       "audio" : "assets/audio/colors/Purple.mp3"
       
     },
@@ -90,15 +90,21 @@ class _ColorsState extends State<ColorsPage> {
   }
 
   // حفظ مفضلة
-  void toggleFavorite(Map item) async {
+  void toggleFavorite(Map<String, String> item) async {
     SharedPreferences prefs = await SharedPreferences.getInstance();
 
-    String jsonItem = jsonEncode(item.toString());
+    String jsonItem = jsonEncode(item);
 
     if (favorites.contains(jsonItem)) {
       favorites.remove(jsonItem);
+      ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("تم ازالته من المفضلة"))
+      ); 
     } else {
       favorites.add(jsonItem);
+      ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("تم اضافته الى المفضلة"))
+      );  
     }
 
     await prefs.setStringList("favorites", favorites);
@@ -113,16 +119,30 @@ class _ColorsState extends State<ColorsPage> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage("assets/images/backgroundPN.jpeg"),
+          fit: BoxFit.cover,
+          colorFilter: ColorFilter.mode(
+            Colors.white.withOpacity(0.2),
+            BlendMode.dstATop
+          )
+        )
+      ),
+      child: Scaffold(
       appBar: AppBar(
         title: Text('Colors' ,style: TextStyle(fontSize: 20, color: Colors.white),),
         backgroundColor: Colors.blue,
       ),
+      backgroundColor: Colors.transparent,
       body: ListView.builder(
               itemCount: colors.length,
               itemBuilder: (context, index) {
                 final item = colors[index];
-                String jsonItem = jsonEncode(item.toString());
+                String jsonItem = jsonEncode(item);
                 bool isFavorite = favorites.contains(jsonItem);
 
                 return Card(
@@ -131,7 +151,7 @@ class _ColorsState extends State<ColorsPage> {
                   color: Colors.white70,
                   child: ListTile(
                   leading: Container(
-                  color: item["color"],
+                  color: Color(int.parse(item["color"]!)),
                   width: 50, 
                   height: 50,
                   ),
@@ -159,10 +179,7 @@ class _ColorsState extends State<ColorsPage> {
                           color: isFavorite ? Colors.amber : null,
                         ),
                         onPressed: () {
-                          toggleFavorite(item);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("تم اضافته الى المفضلة"))
-                          );                       
+                          toggleFavorite(item);                     
                         },
                       )
                     ],
@@ -175,6 +192,7 @@ class _ColorsState extends State<ColorsPage> {
                 ),
                 );
               }
+        )
       )
     );
   }

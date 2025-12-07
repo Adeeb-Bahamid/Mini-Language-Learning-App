@@ -98,8 +98,14 @@ class _FruitsState extends State<Fruits> {
 
     if (favorites.contains(jsonItem)) {
       favorites.remove(jsonItem);
+      ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("تم ازالته من المفضلة"))
+      ); 
     } else {
       favorites.add(jsonItem);
+      ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text("تم اضافته الى المفضلة"))
+      );  
     }
 
     await prefs.setStringList("favorites", favorites);
@@ -114,12 +120,26 @@ class _FruitsState extends State<Fruits> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('Animals',style: TextStyle(fontSize: 20, color: Colors.white)),
-        backgroundColor: Colors.blue,
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage("assets/images/backgroundPN.jpeg"),
+          fit: BoxFit.cover,
+          colorFilter: ColorFilter.mode(
+            Colors.white.withOpacity(0.2),
+            BlendMode.dstATop
+          )
+        )
       ),
-      body: ListView.builder(
+      child: Scaffold(
+      appBar: AppBar(
+        title: Text('Fruits',style: TextStyle(fontSize: 20, color: Colors.white)),
+        backgroundColor: Colors.blue,
+        ),
+        backgroundColor: Colors.transparent,
+        body: ListView.builder(
               itemCount: fruits.length,
               itemBuilder: (context, index) {
                 final item = fruits[index];
@@ -161,10 +181,7 @@ class _FruitsState extends State<Fruits> {
                           color: isFavorite ? Colors.amber : null,
                         ),
                         onPressed: () {
-                          toggleFavorite(item);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text("تم اضافته الى المفضلة"))
-                          );                       
+                          toggleFavorite(item);                       
                         },
                       )
                     ],
@@ -177,6 +194,7 @@ class _FruitsState extends State<Fruits> {
                 ),
                 );
               }
+        )
       )
     );
   }
