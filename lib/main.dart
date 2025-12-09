@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:mini_language_learning/home.dart';
 import 'package:mini_language_learning/indexPage.dart';
 
 void main() {

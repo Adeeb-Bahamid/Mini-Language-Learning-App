@@ -1,5 +1,3 @@
-import 'dart:collection';
-
 import 'package:flutter/material.dart';
 import 'package:mini_language_learning/Quiz.dart';
 import 'package:mini_language_learning/favorites.dart';

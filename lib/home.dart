@@ -3,7 +3,6 @@ import 'package:mini_language_learning/Home/animals.dart';
 import 'package:mini_language_learning/Home/colors.dart';
 import 'package:mini_language_learning/Home/fruits.dart';
 import 'package:mini_language_learning/Home/numbers.dart';
-import 'package:mini_language_learning/favorites.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});

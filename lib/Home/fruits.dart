@@ -168,7 +168,7 @@ class _FruitsState extends State<Fruits> {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                   // زر الصوت 🔊
+                   // زر الصوت 
                       IconButton(
                         icon: Icon(Icons.volume_up),
                         onPressed: () {

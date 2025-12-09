@@ -225,7 +225,7 @@ if (favorites.contains(jsonItem)) {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                   // زر الصوت 🔊
+                   // زر الصوت 
                       IconButton(
                         icon: Icon(Icons.volume_up),
                         onPressed: () {

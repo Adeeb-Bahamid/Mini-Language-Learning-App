@@ -71,7 +71,6 @@ class _ColorsState extends State<ColorsPage> {
       "arabic" : "بنفسجي",
       "color" : "0xFF9C27B0",
       "audio" : "assets/audio/colors/Purple.mp3"
-      
     },
   ];
 
@@ -166,7 +165,7 @@ class _ColorsState extends State<ColorsPage> {
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                   // زر الصوت 🔊
+                   // زر الصوت 
                       IconButton(
                         icon: Icon(Icons.volume_up),
                         onPressed: () {
